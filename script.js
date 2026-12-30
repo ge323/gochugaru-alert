@@ -60,9 +60,14 @@ const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(saved));
   } catch {}
+  if (typeof cloudSave === 'function') cloudSave(); // cloud.js가 있으면 DB에도 저장
 };
+const toInt = (v, max) => Math.min(max, Math.max(0, Math.floor(Number(v)) || 0));
 const load = (d) => {
-  if (d && Array.isArray(d.up)) for (const k in saved) if (d[k] !== undefined) saved[k] = d[k];
+  if (!d || !Array.isArray(d.up)) return;
+  for (const k of ['coins', 'wins', 'streak', 'best']) saved[k] = toInt(d[k], 1e8);
+  saved.up = UPS.map((u, i) => toInt(d.up[i], u.max));
+  if (typeof d.snd === 'boolean') saved.snd = d.snd;
 };
 
 // 효과음

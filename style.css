@@ -367,3 +367,62 @@ h1 {
 .pips .on {
   background: var(--red);
 }
+
+/* ===== 이어하기 창 ===== */
+#resumeBox {
+  width: min(440px, calc(100% - 32px));
+  padding: 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--cream);
+  color: var(--ink);
+}
+#resumeBox::backdrop {
+  background: #3a120dcc;
+}
+#resumeBox h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 29px;
+}
+#resumeBox p {
+  margin: 6px 0 12px;
+}
+#resumeBox button {
+  background: var(--gold);
+  font-size: 17px;
+}
+#resumeBox #closeResume {
+  width: 100%;
+  background: #f6d3a4;
+}
+#resumeBox small {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  margin: 6px 0;
+}
+.row button {
+  flex: none;
+}
+#myCode,
+#codeInput {
+  flex: 1;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#resumeMsg {
+  min-height: 1.45em;
+  color: #b3200f;
+}
