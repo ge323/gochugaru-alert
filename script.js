@@ -94,7 +94,7 @@ function beep(f, t = 0.08, type = 'sine', to = f) {
 function hud() {
   $('coins').textContent = saved.coins.toLocaleString('ko-KR');
   $('info').innerHTML =
-    `${saved.wins + 1}번째 도전<br>연속 성공 ${saved.streak} / 최고 ${saved.best}`;
+    `${saved.wins + 1}번째 도전 <br>연속 성공 ${saved.streak} / 최고 ${saved.best}`;
   $('snd').textContent = saved.snd ? '소리 켬' : '소리 끔';
 }
 
@@ -214,11 +214,11 @@ const FLAKES = [
   [590, 80, 2.6],
 ];
 function poster() {
-  $('poster').innerHTML = `<path d="M-600 300V190Q200 90 1000 190V300z" fill="#b92414"/>
+  $('poster').innerHTML = `<path d="M-2000 300V190H-600Q200 90 1000 190H2400V300z" fill="#b92414"/>
 <circle cx="200" cy="170" r="142" fill="#f0573d"/>
 <g transform="translate(75 24) scale(1.25)">${person(hero, 'smile', 7)}</g>${FLAKES.map(
     ([x, y, s]) =>
-      `<path transform="translate(${x} ${y}) scale(${s})" d="M-5-2l6-5 6 5-3 7-7 1z" fill="#8f1a12"/>`,
+      `<path transform="translate(${x} ${y}) scale(${s})" d="M-5-2l6-5 6 5-3 7-7 1z" fill="#a8200f"/>`,
   ).join('')}`;
 }
 
@@ -440,22 +440,34 @@ function rub(x, y) {
   }
 }
 
-// 화면 좌표를 그림 좌표로 변환
-function pt(e) {
+// 화면 좌표를 그림 좌표로 변환. 터치는 손가락에 가려지지 않게 닦는 위치를 위로 올린다
+const TOUCH_LIFT = 44; // 픽셀
+function pt(e, type) {
   const m = $('mouth').getScreenCTM();
-  return [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d];
+  const lift = type !== 'touch' ? 0 : flat.matches ? 28 : TOUCH_LIFT;
+  return [(e.clientX - m.e) / m.a, (e.clientY - lift - m.f) / m.d];
 }
 $('mouth').addEventListener('pointerdown', (e) => {
-  if (!game) return;
-  [game.x, game.y] = pt(e);
+  if (!game || !e.isPrimary) return;
+  [game.x, game.y] = pt(e, e.pointerType);
   rub(game.x, game.y);
   try {
     $('mouth').setPointerCapture(e.pointerId);
   } catch {}
 });
 $('mouth').addEventListener('pointermove', (e) => {
-  for (const v of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) rub(...pt(v));
+  if (!e.isPrimary) return;
+  const list = e.getCoalescedEvents?.() ?? [];
+  for (const v of list.length ? list : [e]) rub(...pt(v, e.pointerType));
 });
+
+// 가로로 눕힌 휴대폰에서는 입 부분만 크게 보여 준다
+const flat = matchMedia('(orientation:landscape) and (max-height:500px)');
+function fitMouth() {
+  $('mouth').setAttribute('viewBox', flat.matches ? '0 132 400 240' : '0 0 400 420');
+}
+flat.addEventListener('change', fitMouth);
+fitMouth();
 addEventListener('keydown', (e) => {
   const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (!k || !game?.on) return;
