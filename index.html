@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>고춧가루 맞선 대작전</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 상단 바: 코인, 기록, 소리 -->
+    <header>
+      <div id="purse" aria-label="보유 코인">
+        <svg viewBox="0 0 32 32">
+          <circle cx="16" cy="17" r="14" fill="#c98200" />
+          <circle cx="16" cy="15" r="14" fill="#ffc93c" />
+          <circle cx="16" cy="15" r="10" fill="none" stroke="#e29b0c" stroke-width="2" />
+          <path
+            d="M10 10l3 10 3-9 3 9 3-10M9 15h14"
+            stroke="#a86700"
+            stroke-width="2"
+            fill="none"
+          /></svg
+        ><span id="coins">0</span>
+      </div>
+      <div id="info"></div>
+      <button id="snd">소리 켬</button>
+    </header>
+
+    <!-- 시작 화면 -->
+    <section id="home">
+      <h1>고춧가루 맞선 대작전</h1>
+      <p>본인만 모르는 고춧가루, 도착하기 전에 몰래 문질러 없애 주세요.</p>
+      <div class="btns">
+        <button class="go" id="start">선 보러 가기</button><button class="shopb">장비 상점</button>
+      </div>
+      <svg
+        id="poster"
+        viewBox="0 0 400 300"
+        preserveAspectRatio="xMidYMax slice"
+        role="img"
+        aria-label="이빨에 고춧가루가 낀 채 웃는 주인공"
+      ></svg>
+    </section>
+
+    <!-- 플레이 화면 -->
+    <section id="play" hidden>
+      <div id="road">
+        <div id="track">
+          <svg id="cafe" viewBox="0 0 36 34">
+            <path d="M4 14h28v18H4z" fill="#fff4e2" />
+            <path d="M2 6h32l-2 9H4z" fill="#d93420" />
+            <path d="M20 19h8v13h-8z" fill="#8f1a12" />
+            <path d="M8 19h8v7H8z" fill="#ffc93c" />
+          </svg>
+          <svg id="walker" viewBox="0 0 28 30">
+            <circle cx="14" cy="7" r="6" fill="#3a120d" />
+            <path d="M8 14h12l1 10H7z" fill="#d93420" />
+            <path d="M11 24l-3 6M17 24l3 6" stroke="#3a120d" stroke-width="3" />
+          </svg>
+        </div>
+        <div id="sec"></div>
+      </div>
+      <div id="say"></div>
+      <svg
+        id="mouth"
+        viewBox="0 0 400 420"
+        role="application"
+        aria-label="이빨을 문질러 고춧가루를 없애는 화면. 화살표 키로도 움직일 수 있어요."
+        tabindex="0"
+      ></svg>
+      <div id="left"></div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="res" hidden>
+      <svg
+        id="date"
+        viewBox="0 0 440 290"
+        preserveAspectRatio="xMidYMax meet"
+        role="img"
+        aria-label="맞선 장면"
+      ></svg>
+      <div id="card" aria-live="polite">
+        <h2 id="rt"></h2>
+        <p id="rs"></p>
+        <div id="meter"><div id="fill"></div></div>
+        <div id="pay"></div>
+        <div class="btns">
+          <button class="go" id="next">다음 선 보러 가기</button
+          ><button class="shopb">장비 상점</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 장비 상점 -->
+    <section id="shop" hidden>
+      <h2>장비 상점</h2>
+      <div id="list"></div>
+      <div class="btns">
+        <button class="go" id="shopgo">선 보러 가기</button><button id="back">처음 화면</button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
