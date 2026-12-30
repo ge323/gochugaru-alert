@@ -603,7 +603,27 @@ $('list').onclick = (e) => {
   $('buy' + i).focus();
 };
 document.querySelectorAll('.shopb').forEach((b) => (b.onclick = shop));
-for (const i of ['start', 'next', 'shopgo']) $(i).onclick = begin;
+// 게임 방법: 처음 한 번은 자동으로 보여 주고, 시작하기를 눌러야 시간이 흐른다
+const HOW_KEY = 'gochu-howto';
+let knowsHow = false;
+try {
+  knowsHow = localStorage.getItem(HOW_KEY) === '1';
+} catch {}
+function play() {
+  if (knowsHow) begin();
+  else $('howBox').showModal();
+}
+$('how').onclick = () => $('howBox').showModal();
+$('howClose').onclick = () => $('howBox').close();
+$('howGo').onclick = () => {
+  knowsHow = true;
+  try {
+    localStorage.setItem(HOW_KEY, '1');
+  } catch {}
+  $('howBox').close();
+  begin();
+};
+for (const i of ['start', 'next', 'shopgo']) $(i).onclick = play;
 $('back').onclick = () => {
   poster();
   show('home');

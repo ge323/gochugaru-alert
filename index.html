@@ -33,6 +33,8 @@
       <p>본인만 모르는 고춧가루, 도착하기 전에 몰래 문질러 없애 주세요.</p>
       <div class="btns">
         <button class="go" id="start">선 보러 가기</button><button class="shopb">장비 상점</button>
+        <button id="how">게임 방법</button>
+        <button id="resume" hidden>이어하기</button>
       </div>
       <svg
         id="poster"
@@ -102,6 +104,104 @@
       </div>
     </section>
 
+    <!-- 게임 방법 창 -->
+    <dialog id="howBox" aria-labelledby="howTitle">
+      <h2 id="howTitle">게임 방법</h2>
+      <ol>
+        <li>
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <rect x="8" y="-10" width="30" height="66" rx="9" fill="#fffdf6" />
+            <rect x="42" y="-10" width="30" height="66" rx="9" fill="#fffdf6" />
+            <path d="M30 34l9-8 12 5 1 9-10 8-11-4z" fill="#dd2a12" />
+            <g class="demo">
+              <path
+                d="M29 52c0-20 24-20 24 0l5 40H24z"
+                fill="#fff"
+                stroke="#3a120d"
+                stroke-width="3"
+              />
+              <path d="M35 45q6-8 12 0v7H35z" fill="#ffb9a6" />
+            </g>
+          </svg>
+          <div>
+            <b>고춧가루 위에서 왔다 갔다 문지르기</b
+            ><small
+              >마우스는 누르지 않고 움직이기만, 휴대폰은 손가락을 댄 채로 문질러요. 너무 빠르면 잘
+              안 닦여요.</small
+            >
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <path
+              d="M10 40q30-14 60 0q-30 16-60 0z"
+              fill="#5d0f0c"
+              stroke="#cf7a63"
+              stroke-width="9"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div>
+            <b>입을 다물면 잠깐 기다리기</b
+            ><small>주인공은 아무것도 몰라서 말하거나 입을 다물어요. 그동안은 닦이지 않아요.</small>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="25" fill="#fff" stroke="#2f7a68" stroke-width="6" />
+            <path
+              d="M40 25v16l10 7"
+              stroke="#3a120d"
+              stroke-width="5"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div>
+            <b>도착하기 전에 모두 없애기</b
+            ><small
+              >제한 시간은 위쪽에 보여요. 빨리 없앨수록 상대가 만족해서 코인을 더 받아요.</small
+            >
+          </div>
+        </li>
+      </ol>
+      <button class="go" id="howGo">시작하기</button>
+      <button id="howClose">닫기</button>
+    </dialog>
+
+    <!-- 이어하기 창 -->
+    <dialog id="resumeBox" aria-labelledby="resumeTitle">
+      <h2 id="resumeTitle">이어하기</h2>
+      <p>내 코드예요. 다른 기기에서 입력하면 코인과 장비가 이어집니다.</p>
+      <div class="row">
+        <output id="myCode"></output>
+        <button id="copyCode">복사</button>
+      </div>
+      <p>코드를 아는 사람은 누구나 이 기록을 쓸 수 있으니 남에게 보여 주지 마세요.</p>
+      <form id="resumeForm">
+        <label for="codeInput">다른 기기의 코드 입력</label>
+        <div class="row">
+          <input
+            id="codeInput"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="20"
+            placeholder="XXXX-XXXX-XXXX"
+          />
+          <button class="go" id="loadCode">불러오기</button>
+        </div>
+        <small
+          >불러오면 이 기기의 기록이 바뀝니다. 지금 기록도 쓰려면 위의 내 코드를 먼저 적어
+          두세요.</small
+        >
+      </form>
+      <p id="resumeMsg" role="status"></p>
+      <button id="closeResume">닫기</button>
+    </dialog>
+
+    <script src="config.js"></script>
     <script src="script.js"></script>
+    <script src="cloud.js"></script>
   </body>
 </html>
