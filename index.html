@@ -88,14 +88,19 @@
 
     <!-- 결과 화면 -->
     <section id="res" hidden>
-      <svg
-        id="date"
-        viewBox="0 0 440 290"
-        preserveAspectRatio="xMidYMax meet"
-        role="img"
-        aria-label="맞선 장면"
-      ></svg>
-      <div id="card" aria-live="polite">
+      <div id="stage">
+        <svg
+          id="date"
+          viewBox="0 0 440 290"
+          preserveAspectRatio="xMidYMax meet"
+          role="img"
+          aria-label="맞선 장면"
+        ></svg>
+        <div id="bubble" aria-hidden="true" hidden></div>
+        <button id="skip" hidden>건너뛰기</button>
+        <p id="live" aria-live="polite"></p>
+      </div>
+      <div id="card">
         <h2 id="rt"></h2>
         <p id="rs"></p>
         <div id="meter"><div id="fill"></div></div>

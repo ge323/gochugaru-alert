@@ -204,6 +204,7 @@ function guestLook(p) {
 
 // 인물 그리기: p=인물, mood=표정, dirt=이빨에 남은 고춧가루 수
 function person(p, mood, dirt = 0) {
+  const panic = mood === "panic"; // 들킨 주인공: 눈은 경악, 입은 웃은 채로 굳음
   const f = p.g === "f",
     h = p.hair,
     k = "#3a120d",
@@ -235,9 +236,9 @@ function person(p, mood, dirt = 0) {
 <circle cx="${x}" cy="102" r="4" fill="${k}"/>`,
       )
       .join(""),
-  }[mood];
+  }[panic ? "shock" : mood];
   const brow =
-    mood === "shock"
+    mood === "shock" || panic
       ? "M64 76q12-9 24-2M112 74q12-7 24 2"
       : mood === "peek"
         ? "M66 86l22-3M112 80l22-4"
@@ -262,13 +263,13 @@ function person(p, mood, dirt = 0) {
     hold: `<path d="M84 136q5-6 10 0t10 0t10 0" ${ln}/>`,
     shock: `<ellipse cx="100" cy="144" rx="15" ry="19" fill="#6d1510"/>
 <path d="M90 156q10-7 20 0q-10 9-20 0z" fill="#ff8b83"/>`,
-  }[mood];
+  }[panic ? "smile" : mood];
   const cheek =
     mood === "hold"
       ? `<circle cx="60" cy="128" r="15" fill="#ff8a70"/>
 <circle cx="140" cy="128" r="15" fill="#ff8a70"/>`
-      : `<ellipse cx="61" cy="122" rx="11" ry="7" fill="#ff7b66" opacity="${mood === "love" ? 0.9 : mood === "shock" ? 0 : 0.45}"/>
-<ellipse cx="139" cy="122" rx="11" ry="7" fill="#ff7b66" opacity="${mood === "love" ? 0.9 : mood === "shock" ? 0 : 0.45}"/>`;
+      : `<ellipse cx="61" cy="122" rx="11" ry="7" fill="#ff7b66" opacity="${mood === "love" || panic ? 0.9 : mood === "shock" ? 0 : 0.45}"/>
+<ellipse cx="139" cy="122" rx="11" ry="7" fill="#ff7b66" opacity="${mood === "love" || panic ? 0.9 : mood === "shock" ? 0 : 0.45}"/>`;
   return `${f ? `<path d="M34 104C24 14 176 14 166 104q0 52 12 92-78 26-156 0 12-40 12-92z" fill="${h}"/>` : ""}
  <path d="M83 150h34v44H83z" fill="${p.skin}"/>
 <path d="M83 164q17 16 34 0v8q-17 16-34 0z" fill="#0002"/>
@@ -286,7 +287,7 @@ function person(p, mood, dirt = 0) {
  ${f ? `<path d="M42 100C36 26 164 22 158 100q-34-12-48-42-22 32-68 42z" fill="${h}"/>` : `<path d="M42 98C28 14 172 8 158 98l-9-22Q100 76 68 56q-8 18-18 24z" fill="${h}"/>`}
  ${cheek}<path d="${brow}" ${ln}/>${eye}<path d="M99 108q-6 10 2 11" fill="none" stroke="#a03a1a" stroke-width="3" stroke-linecap="round" opacity=".6"/>${mouth}
  ${mood === "shock" ? '<path d="M50 60v14M60 52v18M140 52v18M150 60v14" stroke="#4b6fae" stroke-width="4" stroke-linecap="round"/>' : ""}
- ${mood === "love" ? '<path d="M172 60c-20-12-8-24 0-14c8-10 20 2 0 14zM22 40c-15-9-6-18 0-11c6-7 15 2 0 11z" fill="#e3203b"/>' : ""}${guestLook(p)}`;
+ ${mood === "love" ? '<path d="M172 60c-20-12-8-24 0-14c8-10 20 2 0 14zM22 40c-15-9-6-18 0-11c6-7 15 2 0 11z" fill="#e3203b"/>' : ""}${panic ? '<path d="M52 66q-9 13 0 15q9-2 0-15zM150 58q-9 13 0 15q9-2 0-15z" fill="#5fc3ee"/>' : ""}${guestLook(p)}`;
 }
 
 // 시작 화면 그림 (FLAKES: 배경 고춧가루의 x, y, 크기)
@@ -664,26 +665,8 @@ function finish() {
     }
   }
   save();
-  const { wall, floor } = g.guest ?? { wall: "#f3b06a", floor: "#c9713a" };
-  $("res").style.background = wall;
-  const scene = (m) => `<path d="M-900 0H1340V290H-900z" fill="${wall}"/>
-<path d="M-900 214H1340V290H-900z" fill="${floor}"/>
-<rect x="152" y="18" width="136" height="120" rx="68" fill="#fff4e2"/>
-<path d="M160 138V86a60 60 0 01120 0v52z" fill="#8fd3e8"/>
-<path d="M160 138q30-40 62-14 30-24 58 14z" fill="#4fa384"/>
-<path d="M220 26v112" stroke="#fff4e2" stroke-width="7"/>
- <g transform="translate(4 24)">${person(hero, "smile", Math.min(12, left))}</g>
-<g transform="translate(236 24)">
-<g ${m === "calm" ? "" : 'class="pop"'}>${person(mate, m)}</g>
-</g>
- <ellipse cx="220" cy="284" rx="180" ry="26" fill="#8f1a12"/>
-<ellipse cx="220" cy="278" rx="180" ry="24" fill="#fff4e2"/>${[150, 290]
-    .map(
-      (x) => `<path d="M${x - 16} 252h32l-5 24h-22z" fill="#d93420"/>
-<ellipse cx="${x}" cy="252" rx="16" ry="5" fill="#4a2a1c"/>`,
-    )
-    .join("")}`;
-  $("date").innerHTML = scene("calm");
+  $("res").style.background = (g.guest ?? CAFE).wall;
+  $("next").disabled = true;
   $("rt").textContent = "두근두근, 첫 대면";
   $("rs").textContent =
     hero.g === "m"
@@ -691,21 +674,49 @@ function finish() {
       : "그녀가 자신 있게 활짝 웃었습니다.";
   $("fill").style.width = 0;
   $("pay").textContent = "";
-  $("next").disabled = true;
+
+  // 실패하면 가끔 컷신이 나온다
+  const story = left ? pickStory() : null;
+  const cast = { dirt: Math.min(12, left), guest: g.guest };
   setTimeout(
-    () => {
+    async () => {
+      $("card").hidden = Boolean(story);
       show("res");
       $("coins").textContent = (saved.coins - r.sum).toLocaleString("ko-KR");
+      drawScene(cast, "smile", "calm", { talk: "hero" });
+      setCamera("wide", true);
+      if (story) {
+        await playStory(story, cast);
+        $("card").hidden = false;
+        setCamera("wide", true);
+      } else {
+        speak("hero", pick(HELLO));
+        await sleep(1700);
+      }
+      reveal();
     },
     left ? 0 : 350,
   );
-  setTimeout(() => {
-    $("date").innerHTML = scene(mood);
-    $("rt").textContent = title;
-    $("rs").textContent = `“${pick(g.guest && !left ? g.guest.says : says)}”`;
+
+  function reveal() {
+    const face = story ? story.end.mood : mood;
+    const line = story
+      ? story.end.text
+      : pick(g.guest && !left ? g.guest.says : says);
+    drawScene(cast, story ? "panic" : "smile", face, {
+      talk: "mate",
+      pop: true,
+    });
+    $("rt").textContent = story ? story.end.title : title;
+    $("rs").textContent = inviteHint(g.guest && left);
+    speak("mate", line);
     $("fill").style.width = r.sat + "%";
-    $("pay").innerHTML = `<span>만족도 ${r.sat}%</span>
-<span>${left ? `남은 고춧가루 ${left}개` : "고춧가루 전부 제거"}</span>${r.bonus ? `<span>향수 보너스 ${r.bonus}</span>` : ""}${g.guest && !left ? `<span>특별 보상 ${g.guest.coin}배</span>` : ""}${golden ? "<span>황금 칫솔 획득! 제거 힘 +15%</span>" : ""}<span>${inviteHint(g.guest && left)}</span><b>+${r.sum} 코인</b>`;
+    $("pay").innerHTML =
+      `<span>만족도 ${r.sat}%</span><span>${left ? `남은 고춧가루 ${left}개` : "고춧가루 전부 제거"}</span>` +
+      (r.bonus ? `<span>향수 보너스 ${r.bonus}</span>` : "") +
+      (g.guest && !left ? `<span>특별 보상 ${g.guest.coin}배</span>` : "") +
+      (golden ? "<span>황금 칫솔 획득! 제거 힘 +15%</span>" : "") +
+      `<b>+${r.sum} 코인</b>`;
     $("next").textContent = inviteReady()
       ? "초대장 열어보기"
       : left && !g.guest
@@ -723,7 +734,330 @@ function finish() {
       [523, 659, 784, 1047].forEach((f, i) =>
         setTimeout(() => beep(f, 0.16, "triangle"), i * 90),
       );
-  }, 1500);
+  }
+}
+
+/* ===== 데이트 장면: 그림, 카메라, 말풍선, 컷신 ===== */
+const CAFE = { wall: "#f3b06a", floor: "#c9713a" };
+const HELLO = [
+  "안녕하세요! 반갑습니다.",
+  "많이 기다리셨어요?",
+  "오늘 정말 설렜어요!",
+];
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
+// 장면 그리기. opt: talk=말하는 사람, pop=튀어나오는 효과, bang=집중선, prop=소품
+function drawScene({ dirt, guest }, heroMood, mateMood, opt = {}) {
+  const { wall, floor } = guest ?? CAFE;
+  const lines = Array.from({ length: 26 }, (_, i) => {
+    const a = (i / 26) * 6.283,
+      w = 0.05 + (i % 3) * 0.02,
+      at = (r, t) => `${336 + r * Math.cos(t)} ${126 + r * Math.sin(t)}`;
+    return `<path d="M${at(96 + (i % 4) * 9, a)}L${at(1200, a - w)}L${at(1200, a + w)}z" fill="#fff"/>`;
+  }).join("");
+  const cups = [150, 290]
+    .map(
+      (x) => `<path d="M${x - 16} 252h32l-5 24h-22z" fill="#d93420"/>
+<ellipse cx="${x}" cy="252" rx="16" ry="5" fill="#4a2a1c"/>`,
+    )
+    .join("");
+  const props = {
+    mirror: `<g transform="translate(262 214) rotate(-14)"><path d="M-5 26h10v34h-10z" fill="#2f7a68"/>
+<ellipse rx="24" ry="28" fill="#2f7a68"/>
+<ellipse rx="18" ry="22" fill="#d5f1fb"/>
+<path d="M-8 6l12-18M0 10l9-14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`,
+    inMirror: `<path d="M96 196h16v120h-16z" fill="#2f7a68"/>
+<ellipse cx="104" cy="162" rx="50" ry="35" fill="none" stroke="#2f7a68" stroke-width="8"/>
+<path d="M66 156l12-14M72 164l18-22" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`,
+    photo: `<path d="M44 118h120v98H44zM52 126v72h104v-72z" fill="#fff" fill-rule="evenodd"/>
+<text x="104" y="211" text-anchor="middle" font-size="9" fill="#3a120d" font-family="Jua,sans-serif">우리의 첫 만남</text>`,
+  };
+  const act = (who) => (opt.talk === who ? "talking" : "");
+  $("date").innerHTML = `<path d="M-2000 -2000H2400V900H-2000z" fill="${wall}"/>
+<path d="M-2000 214H2400V900H-2000z" fill="${floor}"/>
+<rect x="152" y="18" width="136" height="120" rx="68" fill="#fff4e2"/>
+<path d="M160 138V86a60 60 0 01120 0v52z" fill="#8fd3e8"/>
+<path d="M160 138q30-40 62-14 30-24 58 14z" fill="#4fa384"/>
+<path d="M220 26v112" stroke="#fff4e2" stroke-width="7"/>
+${opt.bang ? lines : ""}
+<g transform="translate(4 24)"><g class="${act("hero")}">${person(hero, heroMood, dirt)}</g></g>
+<g transform="translate(236 24)"><g class="${opt.pop ? "pop" : ""}"><g class="${act("mate")}">${person(mate, mateMood)}</g></g></g>
+<path d="M-14 280H454V900H-14z" fill="#e8d3b5"/>
+<ellipse cx="220" cy="282" rx="234" ry="28" fill="#fff4e2"/>${cups}${props[opt.prop] ?? ""}`;
+}
+
+// 카메라: 보여 줄 영역 [x, y, 너비, 높이]
+const CAMERA = {
+  wide: [0, 0, 440, 290],
+  hero: [8, 26, 192, 172],
+  mate: [240, 26, 192, 172],
+  teeth: [42, 116, 124, 92],
+};
+let camera = CAMERA.wide,
+  cameraMove = 0;
+function setCamera(name, instant) {
+  const from = camera,
+    to = CAMERA[name],
+    id = ++cameraMove,
+    start = performance.now();
+  camera = to;
+  // 컷신은 화면 가운데, 결과 카드가 있을 때는 아래쪽에 맞춘다
+  $("date").setAttribute(
+    "preserveAspectRatio",
+    $("card").hidden ? "xMidYMid meet" : "xMidYMax meet",
+  );
+  const frame = (now) => {
+    if (id !== cameraMove) return;
+    const t =
+        instant || calmMotion ? 1 : Math.min(1, Math.max(0, now - start) / 380),
+      k = 1 - (1 - t) ** 3;
+    $("date").setAttribute(
+      "viewBox",
+      from.map((v, i) => v + (to[i] - v) * k).join(" "),
+    );
+    if (t < 1) requestAnimationFrame(frame);
+  };
+  frame(start);
+}
+
+// 말풍선: 말하는 사람 머리 위에서 한 글자씩 나온다. 끝까지 나오면 true
+let speech = 0;
+async function speak(who, text) {
+  const id = ++speech,
+    box = $("bubble"),
+    shown = document.createElement("span"),
+    rest = document.createElement("span");
+  rest.style.opacity = 0;
+  shown.textContent = "";
+  rest.textContent = text;
+  box.replaceChildren(shown, rest);
+  box.className = who;
+  box.hidden = false;
+  $("live").textContent = text;
+
+  // 머리 위치를 화면 좌표로 바꿔 말풍선을 놓는다
+  const [vx, vy, vw, vh] = camera,
+    W = $("stage").clientWidth,
+    H = $("stage").clientHeight,
+    k = Math.min(W / vw, H / vh),
+    offsetY = (H - vh * k) * ($("card").hidden ? 0.5 : 1),
+    close = camera === CAMERA.teeth,
+    headX = close
+      ? W / 2
+      : (W - vw * k) / 2 + ((who === "mate" ? 336 : 104) - vx) * k,
+    headY = offsetY + ((close ? vy : 48) - vy) * k;
+  const half = box.offsetWidth / 2,
+    left = Math.max(half + 10, Math.min(W - half - 10, headX));
+  box.style.left = left + "px";
+  box.style.top = Math.max(10, headY - box.offsetHeight - 16) + "px";
+  box.style.setProperty(
+    "--tail",
+    Math.max(24, Math.min(half * 2 - 24, headX - left + half)) + "px",
+  );
+
+  for (let i = 1; i <= text.length; i++) {
+    if (id !== speech) return false;
+    const n = calmMotion ? text.length : i;
+    shown.textContent = text.slice(0, n);
+    rest.textContent = text.slice(n);
+    if (n === text.length) break;
+    if (i % 2 && text[i] !== " " && who !== "note")
+      beep(who === "hero" ? 330 : 440, 0.03, "triangle");
+    await sleep(42);
+  }
+  return id === speech;
+}
+
+// 컷신 대본. cam=카메라, who=말하는 사람, hero·mate=표정, fx=효과(bang 경악, flash 번쩍)
+const STORIES = [
+  {
+    steps: [
+      {
+        cam: "wide",
+        who: "hero",
+        text: "안녕하세요! 제 첫인상 어떠세요?",
+        hero: "smile",
+        mate: "calm",
+      },
+      {
+        cam: "mate",
+        who: "mate",
+        text: "어… 저, 혹시…",
+        hero: "smile",
+        mate: "peek",
+      },
+      {
+        cam: "teeth",
+        who: "mate",
+        text: "이빨에 그거… 뭐예요?",
+        hero: "smile",
+        mate: "peek",
+      },
+      {
+        cam: "mate",
+        who: "mate",
+        text: "으악! 고, 고춧가루?!",
+        hero: "smile",
+        mate: "shock",
+        fx: "bang",
+      },
+      {
+        cam: "hero",
+        who: "hero",
+        text: "네?! 제 이빨에요?!",
+        hero: "panic",
+        mate: "shock",
+      },
+    ],
+    end: {
+      mood: "shock",
+      title: "들켜 버렸어요!",
+      text: "저, 급한 일이 생겨서요!",
+    },
+  },
+  {
+    steps: [
+      {
+        cam: "wide",
+        who: "hero",
+        text: "저 웃는 게 예쁘다는 말 자주 들어요.",
+        hero: "smile",
+        mate: "calm",
+      },
+      {
+        cam: "mate",
+        who: "mate",
+        text: "풉… 아, 네. 그러시겠어요.",
+        hero: "smile",
+        mate: "hold",
+      },
+      {
+        cam: "wide",
+        who: "mate",
+        text: "이거… 한번 보실래요?",
+        hero: "smile",
+        mate: "peek",
+        prop: "mirror",
+      },
+      {
+        cam: "teeth",
+        who: "note",
+        text: "거울 속에는…",
+        hero: "smile",
+        mate: "peek",
+        prop: "inMirror",
+      },
+      {
+        cam: "hero",
+        who: "hero",
+        text: "이게 언제부터 있었죠?!",
+        hero: "panic",
+        mate: "hold",
+        fx: "shake",
+      },
+    ],
+    end: {
+      mood: "hold",
+      title: "웃음이 터졌어요!",
+      text: "푸하하! 죄송해요, 못 참겠어요.",
+    },
+  },
+  {
+    steps: [
+      {
+        cam: "wide",
+        who: "mate",
+        text: "기념으로 사진 한 장 찍을까요?",
+        hero: "smile",
+        mate: "calm",
+      },
+      {
+        cam: "hero",
+        who: "hero",
+        text: "좋죠! 하나, 둘, 김치!",
+        hero: "smile",
+        mate: "calm",
+      },
+      {
+        cam: "teeth",
+        who: "note",
+        text: "찰칵!",
+        hero: "smile",
+        mate: "calm",
+        prop: "photo",
+        fx: "flash",
+      },
+      {
+        cam: "mate",
+        who: "mate",
+        text: "확대하니까… 이게 뭐예요?!",
+        hero: "smile",
+        mate: "shock",
+        fx: "bang",
+      },
+      {
+        cam: "hero",
+        who: "hero",
+        text: "지워 주세요, 제발요!",
+        hero: "panic",
+        mate: "shock",
+      },
+    ],
+    end: {
+      mood: "shock",
+      title: "흑역사 사진이 남았어요!",
+      text: "이미 저장됐는데요…?",
+    },
+  },
+];
+const STORY_CHANCE = 0.4; // 실패했을 때 컷신이 나올 확률 (접속 후 첫 실패는 항상 나온다)
+let lastStory = null;
+function pickStory() {
+  if (lastStory && Math.random() > STORY_CHANCE) return null;
+  lastStory = pick(STORIES.filter((s) => s !== lastStory));
+  return lastStory;
+}
+
+// 컷신 재생: 화면을 누르면 다음 대사, 건너뛰기를 누르면 바로 결과
+async function playStory(story, cast) {
+  let skipped = false,
+    next = () => {};
+  $("skip").hidden = false;
+  $("skip").onclick = (e) => {
+    e.stopPropagation();
+    skipped = true;
+    next();
+  };
+  $("stage").onclick = () => next();
+  for (const step of story.steps) {
+    if (skipped) break;
+    drawScene(cast, step.hero, step.mate, {
+      talk: step.who,
+      bang: step.fx === "bang",
+      prop: step.prop,
+    });
+    setCamera(step.cam, step.fx === "flash");
+    $("stage").classList.remove("bang", "shake", "flash");
+    if (step.fx) {
+      void $("stage").offsetWidth; // 효과를 처음부터 다시 재생
+      $("stage").classList.add(step.fx);
+      if (step.fx === "flash") beep(1800, 0.12, "square", 500);
+      else beep(700, 0.4, "sawtooth", 120);
+    }
+    await new Promise((done) => {
+      next = done;
+      speak(step.who, step.text).then(async (finished) => {
+        if (!finished) return;
+        await sleep(1300);
+        done();
+      });
+    });
+  }
+  speech++; // 남은 말풍선 멈추기
+  $("bubble").hidden = true;
+  $("stage").onclick = null;
+  $("stage").classList.remove("bang", "shake", "flash");
+  $("skip").hidden = true;
 }
 
 /* 상점 */
