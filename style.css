@@ -687,3 +687,82 @@ button {
 #poster {
   overflow: visible;
 }
+
+/* ===== 특별 손님 초대장 ===== */
+#inviteBox {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 0 20px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--cream);
+  color: var(--ink);
+}
+#inviteBox::backdrop {
+  background: #3a120dcc;
+}
+#inviteArt {
+  display: block;
+  width: calc(100% + 40px);
+  height: 190px;
+  margin: 0 -20px 14px;
+}
+#inviteBox h2 {
+  margin: 0 0 8px;
+  font-weight: 400;
+  font-size: 29px;
+  line-height: 1.15;
+}
+#inviteBox dl {
+  margin: 0;
+}
+#inviteBox dl div {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 2px solid #ecd6b4;
+}
+#inviteBox dt {
+  color: #b3200f;
+}
+#inviteBox dd {
+  margin: 0;
+}
+#inviteBox p {
+  margin: 10px 0 14px;
+}
+#inviteBox .btns {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+}
+#inviteLater {
+  background: #f6d3a4;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #inviteBox[open] {
+    width: min(680px, calc(100% - 32px));
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    column-gap: 20px;
+    padding: 0 18px 0 0;
+  }
+  #inviteArt {
+    width: 200px;
+    height: 100%;
+    margin: 0;
+    grid-row: 1/5;
+  }
+  #inviteBox h2 {
+    margin-top: 14px;
+    font-size: 24px;
+  }
+  #inviteBox p {
+    margin: 8px 0;
+  }
+  #inviteBox .btns {
+    margin-bottom: 16px;
+  }
+}

@@ -5,7 +5,10 @@
     <title>고춧가루 맞선 대작전</title>
     <meta name="theme-color" content="#8f1a12" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Jua&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -15,7 +18,14 @@
         <svg viewBox="0 0 32 32">
           <circle cx="16" cy="17" r="14" fill="#c98200" />
           <circle cx="16" cy="15" r="14" fill="#ffc93c" />
-          <circle cx="16" cy="15" r="10" fill="none" stroke="#e29b0c" stroke-width="2" />
+          <circle
+            cx="16"
+            cy="15"
+            r="10"
+            fill="none"
+            stroke="#e29b0c"
+            stroke-width="2"
+          />
           <path
             d="M10 10l3 10 3-9 3 9 3-10M9 15h14"
             stroke="#a86700"
@@ -33,7 +43,8 @@
       <h1>고춧가루 맞선 대작전</h1>
       <p>본인만 모르는 고춧가루, 도착하기 전에 몰래 문질러 없애 주세요.</p>
       <div class="btns">
-        <button class="go" id="start">선 보러 가기</button><button class="shopb">장비 상점</button>
+        <button class="go" id="start">선 보러 가기</button
+        ><button class="shopb">장비 상점</button>
         <button id="how">게임 방법</button>
         <button id="resume" hidden>이어하기</button>
       </div>
@@ -101,7 +112,8 @@
       <h2>장비 상점</h2>
       <div id="list"></div>
       <div class="btns">
-        <button class="go" id="shopgo">선 보러 가기</button><button id="back">처음 화면</button>
+        <button class="go" id="shopgo">선 보러 가기</button
+        ><button id="back">처음 화면</button>
       </div>
     </section>
 
@@ -129,7 +141,8 @@
             ><small
               ><span class="pc">마우스를 누르지 않고 움직이기만 하면 돼요.</span
               ><span class="touch"
-                >손가락을 댄 채 문질러요. 이빨이 가려지지 않게 손가락보다 조금 위쪽이 닦여요.</span
+                >손가락을 댄 채 문질러요. 이빨이 가려지지 않게 손가락보다 조금
+                위쪽이 닦여요.</span
               >
               너무 빠르면 잘 안 닦여요.</small
             >
@@ -147,12 +160,22 @@
           </svg>
           <div>
             <b>입을 다물면 잠깐 기다리기</b
-            ><small>주인공은 아무것도 몰라서 말하거나 입을 다물어요. 그동안은 닦이지 않아요.</small>
+            ><small
+              >주인공은 아무것도 몰라서 말하거나 입을 다물어요. 그동안은 닦이지
+              않아요.</small
+            >
           </div>
         </li>
         <li>
           <svg viewBox="0 0 80 80" aria-hidden="true">
-            <circle cx="40" cy="40" r="25" fill="#fff" stroke="#2f7a68" stroke-width="6" />
+            <circle
+              cx="40"
+              cy="40"
+              r="25"
+              fill="#fff"
+              stroke="#2f7a68"
+              stroke-width="6"
+            />
             <path
               d="M40 25v16l10 7"
               stroke="#3a120d"
@@ -164,13 +187,39 @@
           <div>
             <b>도착하기 전에 모두 없애기</b
             ><small
-              >제한 시간은 위쪽에 보여요. 빨리 없앨수록 상대가 만족해서 코인을 더 받아요.</small
+              >제한 시간은 위쪽에 보여요. 빨리 없앨수록 상대가 만족해서 코인을
+              더 받아요.</small
             >
           </div>
         </li>
       </ol>
       <button class="go" id="howGo">시작하기</button>
       <button id="howClose">닫기</button>
+    </dialog>
+
+    <!-- 특별 손님 초대장 -->
+    <dialog id="inviteBox" aria-labelledby="inviteTitle">
+      <svg id="inviteArt" viewBox="0 10 200 200" aria-hidden="true"></svg>
+      <h2 id="inviteTitle"></h2>
+      <dl>
+        <div>
+          <dt>규칙</dt>
+          <dd id="inviteRule"></dd>
+        </div>
+        <div>
+          <dt>보상</dt>
+          <dd id="inviteCoin"></dd>
+        </div>
+        <div>
+          <dt>권장 장비</dt>
+          <dd id="inviteGear"></dd>
+        </div>
+      </dl>
+      <p id="inviteTip"></p>
+      <div class="btns">
+        <button class="go" id="inviteGo">도전하기</button>
+        <button id="inviteLater">다음에</button>
+      </div>
     </dialog>
 
     <!-- 이어하기 창 -->
@@ -181,7 +230,10 @@
         <output id="myCode"></output>
         <button id="copyCode">복사</button>
       </div>
-      <p>코드를 아는 사람은 누구나 이 기록을 쓸 수 있으니 남에게 보여 주지 마세요.</p>
+      <p>
+        코드를 아는 사람은 누구나 이 기록을 쓸 수 있으니 남에게 보여 주지
+        마세요.
+      </p>
       <form id="resumeForm">
         <label for="codeInput">다른 기기의 코드 입력</label>
         <div class="row">
@@ -196,8 +248,8 @@
           <button class="go" id="loadCode">불러오기</button>
         </div>
         <small
-          >불러오면 이 기기의 기록이 바뀝니다. 지금 기록도 쓰려면 위의 내 코드를 먼저 적어
-          두세요.</small
+          >불러오면 이 기기의 기록이 바뀝니다. 지금 기록도 쓰려면 위의 내 코드를
+          먼저 적어 두세요.</small
         >
       </form>
       <p id="resumeMsg" role="status"></p>
